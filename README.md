@@ -1,5 +1,12 @@
 # Bryan Shelton - Personal Portfolio
 
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-Analytics-000000?style=flat-square&logo=vercel&logoColor=white)
+
+[![Tech Stack](https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,vercel,docker)](https://skillicons.dev)
+
 A professional personal portfolio website showcasing expertise in IT/AV engineering, broadcast systems, and technical leadership. Built with focus on performance, aesthetics, and a clean user experience.
 
 ## ✨ Features
@@ -75,14 +82,12 @@ This project is Docker-ready for consistent deployment across environments.
 docker-compose up -d --build
 ```
 
-The application will be accessible at `http://localhost:3000`.
-
 ### Stopping the service
 
 ```bash
 docker-compose down
 ```
 
-## 📄 License
+## 📄 Licensing
 
-This project is open source and available under the [MIT License](LICENSE).
+No license file is currently included. Add a license only if you intend to grant one.
