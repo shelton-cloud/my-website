@@ -1,142 +1,157 @@
 "use client";
 
-import React, { useState } from 'react';
-import { profile } from '@/data/profile';
-import { FadeIn } from './FadeIn';
-import { motion, AnimatePresence } from 'framer-motion';
-import MusicPlayerWrapper from './MusicPlayerWrapper';
+import React, { useState, useRef, useId } from "react";
+import { profile, type ProjectCategory } from "@/data/profile";
+import { HomelabSpotlight } from "./HomelabSpotlight";
 
-type Category = 'all' | 'systems' | 'hardware' | 'web' | 'creative';
+type FilterCategory = "all" | ProjectCategory;
+
+const categories: { id: FilterCategory; label: string }[] = [
+  { id: "all", label: `All Repositories (${profile.githubProjects.length})` },
+  { id: "media", label: "Media & Hardware" },
+  { id: "family", label: "Home & Family" },
+  { id: "cli", label: "Terminal & AI" },
+];
 
 export function ProjectsSection() {
-    const [activeTab, setActiveTab] = useState<Category>('all');
+  const [activeTab, setActiveTab] = useState<FilterCategory>("all");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const uid = useId();
 
-    const categories: { id: Category; label: string }[] = [
-        { id: 'all', label: 'All Systems' },
-        { id: 'systems', label: 'Systems & AV' },
-        { id: 'hardware', label: 'Hardware & Pi' },
-        { id: 'web', label: 'Web Apps' },
-        { id: 'creative', label: 'Creative Media' },
-    ];
+  const filteredProjects =
+    activeTab === "all"
+      ? profile.githubProjects
+      : profile.githubProjects.filter((p) => p.categories.includes(activeTab));
 
-    const vibeProjects = profile.vibeProjects || [];
+  const handleKeyDown = (e: React.KeyboardEvent, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === "ArrowRight") nextIdx = (idx + 1) % categories.length;
+    if (e.key === "ArrowLeft")
+      nextIdx = (idx - 1 + categories.length) % categories.length;
+    if (e.key === "Home") nextIdx = 0;
+    if (e.key === "End") nextIdx = categories.length - 1;
 
-    // Map projects to categories based on keywords
-    const projectsWithCategories = vibeProjects.map((p) => {
-        let cats: Category[] = [];
-        const titleLower = p.title.toLowerCase();
-        
-        if (titleLower.includes('pi') || titleLower.includes('disk') || titleLower.includes('tv')) {
-            cats.push('hardware');
-        }
-        if (titleLower.includes('pi') || titleLower.includes('disk') || titleLower.includes('tv') || titleLower.includes('scoreboard')) {
-            cats.push('systems');
-        }
-        if (titleLower.includes('scoreboard') || titleLower.includes('notion') || titleLower.includes('agent')) {
-            cats.push('web');
-        }
-        
-        return { ...p, categories: cats };
-    });
+    if (nextIdx !== null) {
+      e.preventDefault();
+      const next = categories[nextIdx];
+      setActiveTab(next.id);
+      tabRefs.current[nextIdx]?.focus();
+      tabRefs.current[nextIdx]?.scrollIntoView({
+        block: "nearest",
+        inline: "nearest",
+      });
+    }
+  };
 
-    const filteredProjects = activeTab === 'all'
-        ? projectsWithCategories
-        : activeTab === 'creative'
-            ? []
-            : projectsWithCategories.filter(p => p.categories.includes(activeTab));
+  return (
+    <div className="space-y-20">
+      {/* Flagship Homelab Blueprint Fold-Out */}
+      <HomelabSpotlight />
 
-    return (
-        <section id="projects" className="scroll-mt-24">
-            {/* Filter Tabs */}
-            <div className="flex flex-wrap gap-2 mb-12 border-b border-on-surface/5 pb-6">
-                {categories.map((cat) => {
-                    const isActive = activeTab === cat.id;
-                    return (
-                        <button
-                            key={cat.id}
-                            onClick={() => setActiveTab(cat.id)}
-                            className={`
-                                relative px-5 py-2.5 rounded-full text-xs font-display font-bold uppercase tracking-widest transition-all duration-300 cursor-pointer
-                                ${isActive ? 'text-primary' : 'text-outline hover:text-on-surface'}
-                            `}
-                        >
-                            {isActive && (
-                                <motion.span
-                                    layoutId="project-tab-pill"
-                                    className="absolute inset-0 bg-primary/10 rounded-full"
-                                    transition={{ type: "spring", bounce: 0.15, duration: 0.5 }}
-                                />
-                            )}
-                            {cat.label}
-                        </button>
-                    );
-                })}
-            </div>
+      {/* GitHub Repositories Section */}
+      <section id="github-builds" className="scroll-mt-28">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span className="kicker block mb-2">GitHub // shelton-cloud</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+              Selected Repositories
+            </h2>
+          </div>
+          <a
+            href="https://github.com/shelton-cloud"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-editorial-outline"
+          >
+            github.com/shelton-cloud ↗
+          </a>
+        </div>
 
-            {/* Dashboard Display */}
-            <motion.div 
-                layout 
-                className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
-            >
-                <AnimatePresence mode="popLayout">
-                    {filteredProjects.map((project, index) => (
-                        <motion.article 
-                            layout
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.95 }}
-                            transition={{ duration: 0.3 }}
-                            key={project.title}
-                            className="glass-level-1 p-8 rounded-DEFAULT hardware-hover group relative overflow-hidden transition-all duration-500 hover:border-primary/30 flex flex-col min-h-[220px]"
-                        >
-                            {/* Technical visual detail */}
-                            <div className="absolute top-0 right-0 w-16 h-16 pointer-events-none">
-                                <div className="absolute top-4 right-4 w-1.5 h-1.5 bg-primary/20 rounded-full group-hover:bg-primary/60 transition-colors"></div>
-                            </div>
+        {/* Accessible Single-Row Filter Tablist */}
+        <div
+          role="tablist"
+          aria-label="Filter GitHub projects by category"
+          className="flex overflow-x-auto gap-2 border-b border-rule mb-8"
+          {...({ focusgroup: "tablist nomemory" } as React.HTMLAttributes<HTMLDivElement>)}
+        >
+          {categories.map((cat, idx) => {
+            const isSelected = activeTab === cat.id;
+            return (
+              <button
+                key={cat.id}
+                ref={(el) => {
+                  tabRefs.current[idx] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`${uid}-tab-${cat.id}`}
+                aria-selected={isSelected}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setActiveTab(cat.id)}
+                onKeyDown={(e) => handleKeyDown(e, idx)}
+                className="editorial-tab"
+                {...(isSelected
+                  ? ({ focusgroupstart: "" } as React.ButtonHTMLAttributes<HTMLButtonElement>)
+                  : {})}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
 
-                            <div className="mb-4">
-                                <span className="text-[10px] font-mono text-primary uppercase tracking-[0.25em]">
-                                    {project.subtitle}
-                                </span>
-                            </div>
+        <div role="tabpanel" aria-labelledby={`${uid}-tab-${activeTab}`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {filteredProjects.map((project) => (
+              <article
+                key={project.title}
+                className="editorial-card-interactive p-6 sm:p-7 flex flex-col gap-3"
+              >
+                <div className="flex justify-between items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                  <span>{project.categoryLabel}</span>
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2 py-0.5 border border-forest text-forest bg-forest/10 font-semibold hover:bg-forest hover:text-paper transition-colors"
+                    >
+                      {project.badgeLabel}
+                    </a>
+                  ) : (
+                    <span
+                      className={`px-2 py-0.5 border font-semibold ${
+                        project.badgeTone === "homelab"
+                          ? "border-accent text-accent bg-accent/10"
+                          : "border-rule-strong text-ink-soft"
+                      }`}
+                    >
+                      {project.badgeLabel}
+                    </span>
+                  )}
+                </div>
 
-                            <h3 className="headline-md mb-4 group-hover:text-primary transition-colors font-bold uppercase tracking-tight">
-                                {project.title}
-                            </h3>
-                            
-                            <p className="body-md text-on-surface-variant leading-relaxed mb-8 flex-grow">
-                                {project.description}
-                            </p>
+                <h3 className="font-serif text-2xl font-bold text-ink leading-snug">
+                  {project.title}
+                </h3>
 
-                            <div className="flex flex-wrap gap-2 mt-auto">
-                                {project.tech.map((t) => (
-                                    <span key={t} className="text-[9px] font-mono text-on-surface-variant border border-on-surface/10 px-2 py-0.5 rounded-sm uppercase bg-surface/50">
-                                        {t}
-                                    </span>
-                                ))}
-                            </div>
-                        </motion.article>
-                    ))}
-                </AnimatePresence>
-            </motion.div>
+                <p className="text-[15px] text-ink-soft leading-relaxed flex-grow">
+                  {project.description}
+                </p>
 
-            {/* Featured Music Production Visualizer Section */}
-            {(activeTab === 'all' || activeTab === 'creative') && (
-                <motion.div 
-                    layout
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.2, duration: 0.5 }}
-                    className="mt-16 scroll-mt-24"
-                >
-                    <div className="flex items-center gap-6 mb-8">
-                        <span className="label-sm text-primary tracking-[0.2em] font-bold">Creative Systems</span>
-                        <h2 className="headline-md uppercase tracking-tight">Music Production</h2>
-                        <div className="flex-grow h-px bg-on-surface/5"></div>
-                    </div>
-                    <MusicPlayerWrapper />
-                </motion.div>
-            )}
-        </section>
-    );
+                <div className="flex flex-wrap gap-x-3 gap-y-1.5 pt-3.5 border-t border-rule font-mono text-[11px] text-ink-muted">
+                  {project.tech.map((t) => (
+                    <span key={t}>
+                      <span className="text-accent">#</span>
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
 }

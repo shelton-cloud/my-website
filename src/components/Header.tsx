@@ -1,80 +1,61 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { profile } from '@/data/profile';
-import { motion } from 'framer-motion';
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { profile } from "@/data/profile";
+
+const navLinks = [
+  { href: "/", label: "Overview" },
+  { href: "/projects", label: "Homelab & Projects" },
+  { href: "/resume", label: "Experience" },
+  { href: "/life", label: "Life & Music" },
+  { href: "/contact", label: "Contact" },
+];
 
 export function Header() {
-    const pathname = usePathname();
-    const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  return (
+    <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-md">
+      <div className="container-editorial">
+        <div className="py-5 border-b-2 border-ink flex flex-wrap items-baseline justify-between gap-4">
+          <Link
+            href="/"
+            className="flex flex-wrap items-baseline gap-x-3.5 gap-y-1 text-ink group"
+          >
+            <span className="font-serif text-2xl font-bold tracking-tight group-hover:text-accent transition-colors">
+              {profile.name}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted">
+              {profile.issueLabel}
+            </span>
+          </Link>
 
-    const navLinks = [
-        { href: '/', label: 'Home' },
-        { href: '/resume', label: 'Resume' },
-        { href: '/projects', label: 'Projects' },
-        { href: '/contact', label: 'Contact' },
-    ];
-
-    return (
-        <header className="fixed top-8 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
-            <motion.nav 
-                initial={{ y: -20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
-                className={`
-                    pointer-events-auto flex items-center gap-2 p-1.5 rounded-full
-                    transition-all duration-500 ease-in-out
-                    ${scrolled ? 'glass-level-3 px-6' : 'glass-level-2 px-8'}
-                `}
-                aria-label="Main Navigation"
-            >
-                {/* Logo / Home link */}
-                <Link href="/" className="mr-4 group flex items-center gap-3">
-                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
-                    <span className="font-display font-bold text-sm tracking-widest text-on-surface group-hover:text-primary transition-colors">
-                        {profile.name.split(' ')[0].toUpperCase()}
-                    </span>
-                </Link>
-
-                <div className="h-4 w-px bg-on-surface/10 mx-2 hidden md:block"></div>
-
-                <ul className="flex items-center">
-                    {navLinks.map((link) => {
-                        const isActive = pathname === link.href;
-                        return (
-                            <li key={link.href}>
-                                <Link 
-                                    href={link.href} 
-                                    className={`
-                                        relative px-4 py-2 rounded-full text-[11px] font-display font-bold tracking-[0.15em] uppercase
-                                        transition-all duration-300 group
-                                        ${isActive ? 'text-primary' : 'text-outline hover:text-on-surface'}
-                                    `}
-                                >
-                                    {isActive && (
-                                        <motion.span 
-                                            layoutId="nav-pill"
-                                            className="absolute inset-0 bg-primary/10 rounded-full -z-10"
-                                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                                        />
-                                    )}
-                                    {link.label}
-                                </Link>
-                            </li>
-                        );
-                    })}
-                </ul>
-            </motion.nav>
-        </header>
-    );
+          <nav aria-label="Primary">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {navLinks.map((link) => {
+                const isActive = pathname === link.href;
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`inline-block py-1 font-mono text-xs uppercase tracking-[0.08em] border-b-2 transition-colors ${
+                        isActive
+                          ? "text-ink font-semibold border-accent"
+                          : "text-ink-soft border-transparent hover:text-accent hover:border-accent/50"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
 }

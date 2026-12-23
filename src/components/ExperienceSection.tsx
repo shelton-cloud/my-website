@@ -1,69 +1,77 @@
-import React from 'react';
-import { profile } from '@/data/profile';
-import { FadeIn } from './FadeIn';
+import React from "react";
+import { profile } from "@/data/profile";
+import { FadeIn } from "./FadeIn";
 
 export function ExperienceSection() {
-    return (
-        <section id="experience" className="scroll-mt-24">
-            <FadeIn>
-                <div className="flex items-center gap-6 mb-10">
-                    <h2 className="headline-lg uppercase tracking-tighter">Experience</h2>
-                    <div className="flex-grow h-px bg-on-surface/5"></div>
-                </div>
-            </FadeIn>
+  return (
+    <section id="experience" className="scroll-mt-28">
+      <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-ink pb-3">
+        <h2 className="font-serif text-3xl font-bold tracking-tight text-ink">
+          Experience
+        </h2>
+        <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
+          2013 – Present
+        </span>
+      </div>
 
-            <div className="relative pl-6 md:pl-12 ml-2 md:ml-6">
-                {/* Dynamic Glowing Patch Cable */}
-                <div className="timeline-wire left-0">
-                    <div className="timeline-signal" />
-                </div>
+      <div className="divide-y divide-rule">
+        {profile.experience.map((job, index) => (
+          <FadeIn key={`${job.role}-${job.period}`} delay={index * 0.05}>
+            <article className="py-8 first:pt-2 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+              <div className="lg:col-span-3 flex flex-col gap-1.5">
+                <span className="font-mono text-xs text-ink-muted tabular-nums">
+                  {job.period}
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink font-semibold">
+                  {job.company}
+                </span>
+                {job.team && (
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
+                    {job.team}
+                  </span>
+                )}
+                {job.current && (
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-forest mt-1">
+                    <span aria-hidden="true">●</span>
+                    Current Role
+                  </span>
+                )}
+              </div>
 
-                <div className="space-y-10">
-                    {profile.experience.map((job, index) => (
-                        <FadeIn key={index} delay={index * 0.1}>
-                            <article
-                                className="relative glass-level-1 p-8 rounded-DEFAULT hardware-hover group hover:border-primary/30 transition-all duration-500"
-                            >
-                                {/* Timeline Connector Node (looks like a patch jack connection) */}
-                                <div className="absolute left-[-24px] md:left-[-48px] top-12 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-surface border-2 border-primary/20 flex items-center justify-center group-hover:border-primary group-hover:shadow-[0_0_10px_rgba(66,112,216,0.4)] transition-all duration-300">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-primary/30 group-hover:bg-primary transition-colors"></div>
-                                </div>
+              <div className="lg:col-span-9">
+                <h3 className="font-serif text-2xl font-bold text-ink mb-4">
+                  {job.role}
+                </h3>
+                <ul className="space-y-3 text-[15px] text-ink-soft leading-relaxed">
+                  {job.responsibilities.map((resp, i) => {
+                    const colonIdx = resp.indexOf(":");
+                    const hasLead = colonIdx > 0 && colonIdx < 60;
+                    const lead = hasLead ? resp.slice(0, colonIdx + 1) : null;
+                    const body = hasLead ? resp.slice(colonIdx + 1).trim() : resp;
 
-                                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-4 mb-8">
-                                    <div>
-                                        <h3 className="headline-md text-on-surface group-hover:text-primary transition-colors duration-300">
-                                            {job.role}
-                                        </h3>
-                                        <p className="body-md text-secondary font-semibold tracking-wide mt-1 uppercase">{job.company}</p>
-                                    </div>
-                                    <div className="flex flex-col items-start md:items-end gap-2">
-                                        <span className="label-sm border border-on-surface/10 px-3 py-1 bg-surface-container-highest/50 rounded-full tabular-nums">
-                                            {job.period}
-                                        </span>
-                                        {job.current && (
-                                            <span className="text-[10px] font-bold text-secondary uppercase tracking-[0.2em] flex items-center gap-2">
-                                                <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
-                                                Active Role
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-                                
-                                <ul className="space-y-5">
-                                    {job.responsibilities.map((resp, i) => (
-                                        <li key={i} className="flex gap-5 items-start">
-                                            <div className="w-1 h-4 bg-primary/20 mt-1 flex-shrink-0 group-hover:bg-primary transition-colors duration-500"></div>
-                                            <p className="body-md text-on-surface-variant leading-relaxed">
-                                                {resp}
-                                            </p>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </article>
-                        </FadeIn>
-                    ))}
-                </div>
-            </div>
-        </section>
-    );
+                    return (
+                      <li key={i} className="flex gap-3 items-start">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2.5 w-1.5 h-1.5 bg-accent shrink-0"
+                        />
+                        <span>
+                          {lead && (
+                            <strong className="font-semibold text-ink">
+                              {lead}{" "}
+                            </strong>
+                          )}
+                          {body}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </article>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  );
 }
