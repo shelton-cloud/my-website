@@ -1,92 +1,123 @@
-import React from 'react';
-import { Metadata } from 'next';
-import { profile } from '@/data/profile';
-import { FadeIn } from '@/components/FadeIn';
+import React from "react";
+import { Metadata } from "next";
+import { profile } from "@/data/profile";
+import { FadeIn } from "@/components/FadeIn";
 
 export const metadata: Metadata = {
-    title: "Contact",
-    description: "Get in touch with Bryan Shelton for inquiries regarding IT/AV engineering, creative technology, or collaboration.",
+  title: "Contact",
+  description:
+    "Get in touch with Bryan Shelton about IT/AV systems engineering, ProAV automation, AV conference speaking, homelab builds, or collaboration.",
 };
 
 export default function ContactPage() {
-    return (
-        <div className="pt-32 pb-24 selection:bg-primary/30">
-            <div className="container-max">
-                <div className="max-w-4xl">
-                    <FadeIn direction="right">
-                        <div className="mb-4">
-                            <span className="label-sm text-tertiary tracking-[0.4em] font-bold">Get in Touch</span>
-                        </div>
-                        <h1 className="headline-xl mb-20 uppercase tracking-tighter">Contact</h1>
-                    </FadeIn>
-
-                    <div className="space-y-6">
-                        {/* Email */}
-                        <FadeIn delay={0.2}>
-                            <div className="bg-surface-container-low/50 border border-on-surface/5 p-8 rounded-DEFAULT group hover:border-primary/40 transition-all duration-300 glass-level-1">
-                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                                    <div>
-                                        <span className="label-sm text-outline-variant block mb-2 tracking-[0.2em]">Electronic Mail</span>
-                                        <a 
-                                            href={`mailto:${profile.contact.email}`} 
-                                            className="headline-md text-on-surface hover:text-primary transition-all duration-300 block break-all font-bold"
-                                        >
-                                            {profile.contact.email.toUpperCase()}
-                                        </a>
-                                    </div>
-                                    <div className="w-10 h-px bg-on-surface/5 hidden md:block"></div>
-                                </div>
-                            </div>
-                        </FadeIn>
-
-                        {/* Phone & Location */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <FadeIn delay={0.3}>
-                                <div className="h-full bg-surface-container-low/50 border border-on-surface/5 p-8 rounded-DEFAULT group hover:border-secondary/40 transition-all duration-300 glass-level-1">
-                                    <span className="label-sm text-outline-variant block mb-2 tracking-[0.2em]">Direct Line</span>
-                                    <span className="headline-md text-on-surface block font-bold">
-                                        {profile.contact.phone}
-                                    </span>
-                                </div>
-                            </FadeIn>
-                            <FadeIn delay={0.4}>
-                                <div className="h-full bg-surface-container-low/50 border border-on-surface/5 p-8 rounded-DEFAULT group hover:border-tertiary/40 transition-all duration-300 glass-level-1">
-                                    <span className="label-sm text-outline-variant block mb-2 tracking-[0.2em]">Base of Operations</span>
-                                    <span className="headline-md text-on-surface block font-bold uppercase">
-                                        {profile.contact.location}
-                                    </span>
-                                </div>
-                            </FadeIn>
-                        </div>
-
-                        {/* Social Links */}
-                        <FadeIn delay={0.5}>
-                            <div className="bg-surface-container-low/50 border border-on-surface/5 p-8 rounded-DEFAULT glass-level-1">
-                                <span className="label-sm text-outline-variant block mb-8 tracking-[0.2em]">System Links</span>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
-                                    {profile.social.map((link, index) => (
-                                        <a
-                                            key={index}
-                                            href={link.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="group flex flex-col gap-2 transition-colors"
-                                        >
-                                            <div className="flex items-center gap-3">
-                                                <div className="w-1.5 h-1.5 bg-outline-variant group-hover:bg-primary transition-colors"></div>
-                                                <span className="label-sm text-on-surface group-hover:text-primary transition-colors font-bold tracking-[0.1em]">
-                                                    {link.name.toUpperCase()}
-                                                </span>
-                                            </div>
-                                            <div className="h-px w-0 group-hover:w-full bg-primary/30 transition-all duration-500"></div>
-                                        </a>
-                                    ))}
-                                </div>
-                            </div>
-                        </FadeIn>
-                    </div>
-                </div>
-            </div>
+  return (
+    <div className="container-editorial py-14 md:py-20">
+      <FadeIn direction="up">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 mb-12 border-b border-rule items-baseline">
+          <div className="lg:col-span-3">
+            <span className="kicker">Section 04 // Contact</span>
+          </div>
+          <div className="lg:col-span-9">
+            <h1
+              id="main-heading"
+              tabIndex={-1}
+              className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] text-ink mb-4"
+            >
+              Say Hello
+            </h1>
+            <p className="text-lg text-ink-soft max-w-2xl leading-relaxed">
+              Always happy to talk shop about enterprise IT, ProAV &amp; small broadcast systems, fleet automation, bare-metal homelabs, or music—and I&apos;d love to connect around AV conference speaking opportunities.
+            </p>
+          </div>
         </div>
-    );
+      </FadeIn>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-8 space-y-6">
+          <FadeIn delay={0.05}>
+            <div className="editorial-card p-7 sm:p-8 border-l-4 border-l-accent">
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent font-semibold block mb-2">
+                Speaking &amp; Industry Advocacy
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-ink mb-2.5">
+                Pushing the AV Industry Forward with Modern IT
+              </h2>
+              <p className="text-[15px] text-ink-soft leading-relaxed">
+                I&apos;m an IT engineer through and through who genuinely wants ProAV to flourish. A big goal of mine is sharing what our ITAV team is building on an AV conference stage—covering automated room-fleet sweeps, SaaS-managed spaces, practical AI tooling &amp; team enablement, and treating AV racks like production IT infrastructure.
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.1}>
+            <div className="editorial-card p-7 sm:p-8">
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent font-semibold block mb-2">
+                Direct Email
+              </span>
+              <a
+                href={`mailto:${profile.contact.email}`}
+                className="font-serif text-2xl sm:text-3xl font-bold text-ink hover:text-accent transition-colors break-all"
+              >
+                {profile.contact.email}
+              </a>
+            </div>
+          </FadeIn>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <FadeIn delay={0.1}>
+              <div className="editorial-card p-7 h-full">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-muted block mb-2">
+                  Direct Line
+                </span>
+                <a
+                  href={`tel:${profile.contact.phone.replace(/[^\d+]/g, "")}`}
+                  className="font-serif text-2xl font-bold text-ink hover:text-accent transition-colors tabular-nums"
+                >
+                  {profile.contact.phone}
+                </a>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.15}>
+              <div className="editorial-card p-7 h-full">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-ink-muted block mb-2">
+                  Based In
+                </span>
+                <div className="font-serif text-2xl font-bold text-ink">
+                  {profile.contact.location}
+                </div>
+                <div className="font-mono text-xs text-ink-muted mt-1">
+                  Pacific Time · UTC-08:00
+                </div>
+              </div>
+            </FadeIn>
+          </div>
+        </div>
+
+        <div className="lg:col-span-4">
+          <FadeIn delay={0.2}>
+            <div className="editorial-card p-7 h-full">
+              <span className="font-mono text-xs uppercase tracking-[0.1em] text-accent font-semibold block mb-5">
+                Profiles &amp; Links
+              </span>
+              <ul className="divide-y divide-rule">
+                {profile.social.map((link) => (
+                  <li key={link.name} className="py-3.5 first:pt-0 last:pb-0">
+                    <a
+                      href={link.url}
+                      target={link.name === "Email" ? undefined : "_blank"}
+                      rel={link.name === "Email" ? undefined : "noopener noreferrer"}
+                      className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.08em] text-ink hover:text-accent transition-colors"
+                    >
+                      <span>{link.name}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </FadeIn>
+        </div>
+      </div>
+    </div>
+  );
 }

@@ -1,66 +1,59 @@
-import React from 'react';
-import { profile } from '@/data/profile';
-import { FadeIn } from './FadeIn';
+import React from "react";
+import { profile } from "@/data/profile";
+import { FadeIn } from "./FadeIn";
 
 export function EducationSection() {
-    return (
-        <section id="education" className="scroll-mt-24">
-            <FadeIn>
-                <div className="flex items-center gap-6 mb-10">
-                    <h2 className="headline-lg uppercase tracking-tighter">Education & Certs</h2>
-                    <div className="flex-grow h-px bg-on-surface/5"></div>
-                </div>
-            </FadeIn>
+  return (
+    <section id="education" className="scroll-mt-28">
+      <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-ink pb-3">
+        <h2 className="font-serif text-3xl font-bold tracking-tight text-ink">
+          Education &amp; Certifications
+        </h2>
+        <span className="font-mono text-xs uppercase tracking-[0.08em] text-ink-muted">
+          Credentials
+        </span>
+      </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                {/* Certifications Column */}
-                <FadeIn delay={0.1}>
-                    <div className="space-y-6">
-                        <h3 className="label-sm text-outline-variant flex items-center gap-3 tracking-widest font-bold">
-                            <div className="w-1 h-3 bg-tertiary"></div>
-                            Certifications
-                        </h3>
-                        <ul className="space-y-3">
-                            {profile.certifications.map((cert: string, index: number) => (
-                                <li 
-                                    key={index} 
-                                    className="glass-level-1 p-5 rounded-DEFAULT body-md text-on-surface hover:border-primary/40 transition-all duration-300 flex items-center gap-4"
-                                >
-                                    <div className="w-1 h-1 rounded-full bg-primary/40"></div>
-                                    {cert}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </FadeIn>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <FadeIn delay={0.05}>
+          <div className="space-y-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+              Certifications
+            </h3>
+            <ul className="space-y-3">
+              {profile.certifications.map((cert) => (
+                <li
+                  key={cert}
+                  className="editorial-card px-5 py-4 text-[15px] text-ink flex items-center gap-3"
+                >
+                  <span aria-hidden="true" className="w-1.5 h-1.5 bg-forest shrink-0" />
+                  <span>{cert}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
 
-                {/* Education Column */}
-                <FadeIn delay={0.2}>
-                    <div className="space-y-6">
-                        <h3 className="label-sm text-outline-variant flex items-center gap-3 tracking-widest font-bold">
-                            <div className="w-1 h-3 bg-secondary"></div>
-                            Education
-                        </h3>
-                        <ul className="space-y-3">
-                            {profile.education.map((edu: { school: string; period: string; degree?: string }, index: number) => (
-                                <li key={index} className="glass-level-1 p-6 rounded-DEFAULT group hardware-hover transition-all duration-300">
-                                    <span className="headline-md block mb-2 group-hover:text-secondary transition-colors duration-300">
-                                        {edu.school}
-                                    </span>
-                                    <div className="flex justify-between items-center">
-                                        <span className="label-sm tracking-widest block text-outline-variant">{edu.period}</span>
-                                        {edu.degree && (
-                                            <span className="text-[10px] font-bold text-primary uppercase tracking-widest border border-primary/20 px-2 py-0.5 rounded-full">
-                                                {edu.degree}
-                                            </span>
-                                        )}
-                                    </div>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </FadeIn>
-            </div>
-        </section>
-    );
+        <FadeIn delay={0.1}>
+          <div className="space-y-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-accent">
+              Education
+            </h3>
+            <ul className="space-y-3">
+              {profile.education.map((edu) => (
+                <li key={edu.school} className="editorial-card px-5 py-4">
+                  <div className="font-serif text-xl font-bold text-ink">
+                    {edu.school}
+                  </div>
+                  <div className="font-mono text-xs text-ink-muted mt-1 tabular-nums">
+                    {edu.period}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </FadeIn>
+      </div>
+    </section>
+  );
 }
