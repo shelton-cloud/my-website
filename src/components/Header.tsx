@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { profile } from "@/data/profile";
+import { ThemeToggle } from "./ThemeToggle";
 
 const navLinks = [
   { href: "/", label: "Overview" },
@@ -32,28 +33,32 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Primary">
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              {navLinks.map((link) => {
-                const isActive = pathname === link.href;
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={isActive ? "page" : undefined}
-                      className={`inline-block py-1 font-mono text-xs uppercase tracking-[0.08em] border-b-2 transition-colors ${
-                        isActive
-                          ? "text-ink font-semibold border-accent"
-                          : "text-ink-soft border-transparent hover:text-accent hover:border-accent/50"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <nav aria-label="Primary">
+              <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                {navLinks.map((link) => {
+                  const isActive = pathname === link.href;
+                  return (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`inline-block py-1 font-mono text-xs uppercase tracking-[0.08em] border-b-2 transition-colors ${
+                          isActive
+                            ? "text-ink font-semibold border-accent"
+                            : "text-ink-soft border-transparent hover:text-accent hover:border-accent/50"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <ThemeToggle />
+          </div>
         </div>
       </div>
     </header>

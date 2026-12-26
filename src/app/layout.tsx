@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Fraunces, Instrument_Sans, IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -75,6 +76,19 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(function() {
+  try {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      document.documentElement.dataset.theme = 'system';
+    }
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -83,10 +97,14 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`scroll-smooth ${fraunces.variable} ${instrumentSans.variable} ${ibmPlexMono.variable}`}
       data-scroll-behavior="smooth"
     >
-      <body className="bg-paper text-ink antialiased min-h-screen flex flex-col">
+      <body className="bg-paper text-ink antialiased min-h-screen flex flex-col transition-colors duration-200">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
         <a
           href="#main-heading"
           className="visually-hidden fixed top-3 left-3 z-50 px-4 py-2.5 bg-ink text-paper font-mono text-xs font-semibold uppercase tracking-wider"

@@ -2,28 +2,29 @@
 
 import React, { useState, useRef, useEffect, useId } from "react";
 import { profile, type TopologyNode } from "@/data/profile";
+import { PromptToProdPipeline } from "./PromptToProdPipeline";
 
-type BlueprintTab = "topology" | "ai" | "nodes" | "gitops" | "reliability" | "services";
+type BlueprintTab = "pipeline" | "topology" | "ai" | "nodes" | "reliability" | "services";
 
 const tabItems: { id: BlueprintTab; label: string }[] = [
-  { id: "topology", label: "Interactive Topology" },
+  { id: "pipeline", label: "Prompt → Prod" },
+  { id: "topology", label: "Topology" },
   { id: "ai", label: "AI Stack & Agents" },
   { id: "nodes", label: "Nodes & Hardware" },
-  { id: "gitops", label: "GitOps & CI/CD" },
   { id: "reliability", label: "Observability & Secrets" },
   { id: "services", label: "Live *.lan Services" },
 ];
 
 export function HomelabSpotlight() {
-  const [activeTab, setActiveTab] = useState<BlueprintTab>("topology");
+  const [activeTab, setActiveTab] = useState<BlueprintTab>("pipeline");
   const [selectedNodeId, setSelectedNodeId] = useState<string>("pve-01");
   const uid = useId();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const panelRefs = useRef<Record<BlueprintTab, HTMLDivElement | null>>({
+    pipeline: null,
     topology: null,
     ai: null,
     nodes: null,
-    gitops: null,
     reliability: null,
     services: null,
   });
@@ -193,7 +194,23 @@ export function HomelabSpotlight() {
           })}
         </div>
 
-        {/* TAB 1: Interactive Topology Diagram + Live Node Inspector */}
+        {/* TAB 1: Animated Prompt-to-Production Pipeline */}
+        <div
+          ref={(el) => {
+            panelRefs.current.pipeline = el;
+          }}
+          role="tabpanel"
+          aria-labelledby={`${uid}-tab-pipeline`}
+          {...(activeTab !== "pipeline"
+            ? ({
+                hidden: "until-found",
+              } as unknown as React.HTMLAttributes<HTMLDivElement>)
+            : {})}
+        >
+          <PromptToProdPipeline />
+        </div>
+
+        {/* TAB 2: Interactive Topology Diagram + Live Node Inspector */}
         <div
           ref={(el) => {
             panelRefs.current.topology = el;
@@ -453,35 +470,7 @@ export function HomelabSpotlight() {
           </div>
         </div>
 
-        {/* TAB 3: GitOps & CI/CD Pipeline */}
-        <div
-          ref={(el) => {
-            panelRefs.current.gitops = el;
-          }}
-          role="tabpanel"
-          aria-labelledby={`${uid}-tab-gitops`}
-          {...(activeTab !== "gitops"
-            ? ({
-                hidden: "until-found",
-              } as unknown as React.HTMLAttributes<HTMLDivElement>)
-            : {})}
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            {homelab.gitopsFlow.map((stage) => (
-              <div
-                key={stage.step}
-                className="bg-bp-panel border border-bp-rule border-l-[3px] border-l-bp-accent p-4 text-sm text-bp-muted"
-              >
-                <strong className="block font-mono text-xs text-bp-ink mb-1.5">
-                  {stage.step}
-                </strong>
-                <p className="leading-relaxed">{stage.detail}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* TAB 4: Observability, Alerting & Secrets */}
+        {/* TAB 5: Observability, Alerting & Secrets */}
         <div
           ref={(el) => {
             panelRefs.current.reliability = el;

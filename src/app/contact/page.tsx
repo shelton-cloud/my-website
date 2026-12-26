@@ -69,7 +69,7 @@ export default function ContactPage() {
                   Direct Line
                 </span>
                 <a
-                  href={`tel:${profile.contact.phone}`}
+                  href={`tel:${profile.contact.phone.replace(/[^\d+]/g, "")}`}
                   className="font-serif text-2xl font-bold text-ink hover:text-accent transition-colors tabular-nums"
                 >
                   {profile.contact.phone}

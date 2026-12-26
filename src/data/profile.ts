@@ -52,7 +52,7 @@ export const profile = {
         suffix: "to ProAV, racks, and the software that runs them."
     },
     contact: {
-        phone: "832-428-1119",
+        phone: "(323) 714-2737",
         email: "bryan.shelton@gmail.com",
         location: "Los Angeles, CA 90064"
     },

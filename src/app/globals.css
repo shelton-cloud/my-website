@@ -1,6 +1,10 @@
 @import 'tailwindcss';
 
 :root {
+  color-scheme: light dark;
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
 }
 
@@ -30,6 +34,39 @@
   --color-bp-muted: #9eb0bc;
   --color-bp-accent: #e57a52;
   --color-bp-mint: #52c79a;
+}
+
+/* Warm Studio Obsidian Dark Palette — applied via System preference or explicit Dark toggle */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: #141210;
+    --color-paper-elevated: #1c1a17;
+    --color-paper-tint: #26231f;
+    --color-ink: #f0ebe2;
+    --color-ink-soft: #c4bdb2;
+    --color-ink-muted: #989085;
+    --color-rule: #2e2a25;
+    --color-rule-strong: #464038;
+    --color-accent: #e57a52;
+    --color-forest: #52c79a;
+    --color-bp-rule: #344652;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: #141210;
+  --color-paper-elevated: #1c1a17;
+  --color-paper-tint: #26231f;
+  --color-ink: #f0ebe2;
+  --color-ink-soft: #c4bdb2;
+  --color-ink-muted: #989085;
+  --color-rule: #2e2a25;
+  --color-rule-strong: #464038;
+  --color-accent: #e57a52;
+  --color-forest: #52c79a;
+  --color-bp-rule: #344652;
 }
 
 @layer base {
@@ -155,6 +192,66 @@
       animation-timeline: view();
       animation-range: entry 0% entry 22%;
     }
+  }
+}
+
+/* Animated blueprint signal traces for Prompt-to-Production pipeline */
+@keyframes bp-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bp-pulse-ring {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes bp-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.bp-flow-trace {
+  stroke-dasharray: 6 6;
+  animation: bp-dash-flow 1.4s linear infinite;
+}
+
+.bp-flow-trace-active {
+  stroke-dasharray: 8 4;
+  animation: bp-dash-flow 0.65s linear infinite;
+}
+
+.bp-pulse-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bp-pulse-ring 1.8s ease-in-out infinite;
+}
+
+.bp-stage-progress {
+  transform-origin: left center;
+  animation: bp-progress-fill 2.8s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-flow-trace,
+  .bp-flow-trace-active,
+  .bp-pulse-dot,
+  .bp-stage-progress {
+    animation: none !important;
   }
 }
 
