@@ -61,7 +61,7 @@ export const profile = {
         {
             company: "Riot Games",
             role: "Media Systems Support Analyst",
-            period: "2015 – 20．1",
+            period: "2015 – 2021",
             responsibilities: [
                 "System Reliability: Owned technology build and maintenance standards, driving a 65% drop in ticket volume at the Colorado Center.",
                 "QA Automation: Developed a custom QA application for automated system health checks reporting to a live dashboard.",
@@ -92,8 +92,11 @@ export const profile = {
         "AI & Agents": [
             "Google ADK multi-agent orchestration", "Copilot CLI", "RoomOps/Diagnostics agents", "MCP tooling"
         ],
+        "Infrastructure & Security": [
+            "Kubernetes (K3s)", "Flux CD (GitOps)", "Terraform", "Proxmox HA", "OIDC / Passkey SSO", "Cloudflare Tunnels", "Traefik"
+        ],
         "Systems": [
-            "Microsoft Intune", "ServiceNow", "Jira", "networking"
+            "Microsoft Intune", "ServiceNow", "Jira", "Networking"
         ]
     },
     education: [
@@ -117,6 +120,12 @@ export const profile = {
         }
     ],
     vibeProjects: [
+        {
+            title: "GitOps K3s Homelab & Zero-Trust Auth",
+            subtitle: "Self-Hosted Infrastructure",
+            description: "A bare-metal 3-node K3s cluster and Proxmox HA stack managed declaratively with Flux CD, 1Password External Secrets, and passkey-only OIDC/ForwardAuth SSO (Pocket ID + Tinyauth). Hardened with Pod Security Admission across 41 namespaces, default-deny NetworkPolicies, and hybrid WAN routing via an HA Cloudflare Tunnel with split-horizon local DNS.",
+            tech: ["K3s", "Flux CD", "OIDC / Passkeys", "Cloudflare Tunnel", "Terraform", "Proxmox"]
+        },
         {
             title: "Retro TV Pi",
             subtitle: "Physical Appliance Mode",

@@ -29,7 +29,7 @@ export function ProjectsSection() {
         if (titleLower.includes('pi') || titleLower.includes('disk') || titleLower.includes('tv')) {
             cats.push('hardware');
         }
-        if (titleLower.includes('pi') || titleLower.includes('disk') || titleLower.includes('tv') || titleLower.includes('scoreboard')) {
+        if (titleLower.includes('pi') || titleLower.includes('disk') || titleLower.includes('tv') || titleLower.includes('scoreboard') || titleLower.includes('homelab') || titleLower.includes('k3s')) {
             cats.push('systems');
         }
         if (titleLower.includes('scoreboard') || titleLower.includes('notion') || titleLower.includes('agent')) {
