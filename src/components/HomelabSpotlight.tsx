@@ -161,7 +161,7 @@ export function HomelabSpotlight() {
         <div
           role="tablist"
           aria-label="Homelab architecture views"
-          className="flex overflow-x-auto gap-1 border-b border-bp-rule mb-6"
+          className="flex flex-wrap gap-x-1 gap-y-1 border-b border-bp-rule mb-6"
           {...({
             focusgroup: "tablist nomemory",
           } as React.HTMLAttributes<HTMLDivElement>)}
