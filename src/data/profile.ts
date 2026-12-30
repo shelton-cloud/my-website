@@ -71,24 +71,24 @@ export const profile = {
         hardwareLine: "5× Intel NUC (PVE 9.2) · K3s v1.36.4 · Flux CD · DS920+",
         title: "Proxmox VE, Bare-Metal K3s & GitOps Platform",
         summary:
-            "My homelab is where I run family apps, AI agents, and AV×IT experiments like real production infrastructure—and it directly fuels my day-job output. Three Intel NUC i7 nodes run bare-metal K3s on Proxmox VE 9.2 alongside two NUC i5 VM expansion hosts, Firewalla Purple, and a Synology DS920+ NAS. Beyond GitOps (Forgejo → Flux webhook), 1Password ESO, and Prometheus/Loki observability, the lab is my active AI proving ground for the Hermes agent, self-hosted & API models, Honcho memory, and agentic coding workflows.",
+            "My homelab is where I run family apps, AI agents, and AV×IT experiments like real production infrastructure—and it directly fuels my day-job output. Three Intel NUC i7 nodes run bare-metal K3s on Proxmox VE 9.2 alongside two NUC i5 VM expansion hosts, Firewalla Purple, and a Synology DS920+ NAS. Secured with passkey-only OIDC/ForwardAuth SSO (Pocket ID + Tinyauth), Pod Security Admission across 41 namespaces, default-deny NetworkPolicies, 1Password ESO, and an HA Cloudflare Tunnel with split-horizon local DNS—plus it's my active AI proving ground for the Hermes agent, Honcho memory, and agentic coding workflows.",
         specs: [
             { label: "Compute & Virtualization", value: "3× NUC i7 (K3s) + 2× NUC i5 (PVE VMs)" },
             { label: "AI Lab & Agents", value: "Hermes · Honcho (pgvector) · Self-Hosted & API LLMs" },
-            { label: "GitOps, Ingress & Secrets", value: "Forgejo → Flux · Traefik · cert-manager · 1Password ESO" },
-            { label: "Observability", value: "Prometheus · Grafana · Loki · Alloy · Alertmanager" }
+            { label: "GitOps, Auth & Security", value: "Forgejo → Flux · Pocket ID / Tinyauth · PSA + NetPol · 1Password ESO" },
+            { label: "Edge & Observability", value: "Cloudflare Tunnel · Firewalla Split-DNS · Prometheus · Grafana · Loki" }
         ],
         topology: [
             {
                 id: "edge",
                 tier: "edge",
-                name: "Firewalla Purple + Traefik",
-                shortLabel: "Edge & Ingress",
-                hardware: "Firewalla Purple Gateway + K3s Traefik LB",
-                role: "LAN Routing, DNS, Firewall, VPN & TLS Termination",
-                status: "HTTPS · DNS-01 + *.LAN",
-                workloads: ["Firewalla Local DNS & VPN", "Traefik Ingress (:80/:443)", "cert-manager (Cloudflare DNS-01)", "mkcert *.lan TLS"],
-                opsNote: "All household traffic enters through Firewalla Purple and terminates at K3s Traefik with automated Let's Encrypt certs plus local *.lan TLS."
+                name: "Firewalla Purple · Cloudflare Tunnel · Traefik",
+                shortLabel: "Zero-Trust Edge & Ingress",
+                hardware: "Firewalla Purple Gateway + HA cloudflared + K3s Traefik LB",
+                role: "Split-Horizon DNS, Outbound WAN Tunnel, VPN & TLS Termination",
+                status: "ZERO-TRUST · SPLIT-DNS",
+                workloads: ["Firewalla Split-Horizon dnsmasq & WireGuard", "HA Cloudflare Tunnel (QUIC, Zero Open Ports)", "Traefik Ingress + Tinyauth ForwardAuth", "cert-manager (DNS-01) + CAA & US Geo-WAF"],
+                opsNote: "Zero open router ports. LAN and WireGuard traffic resolves locally via Firewalla split-horizon DNS, while an outbound HA Cloudflare Tunnel exposes only selected family apps behind passkey SSO."
             },
             {
                 id: "pve-01",
@@ -98,7 +98,7 @@ export const profile = {
                 hardware: "Intel NUC 11th Gen i7 · Proxmox VE 9.2 / Debian 13",
                 role: "K3s Server Node (v1.36.4+k3s1)",
                 status: "SERVER · ONLINE",
-                workloads: ["Kubernetes API & SQLite Datastore", "Flux CD Controllers", "cert-manager", "External Secrets Operator"],
+                workloads: ["Kubernetes API & Flux CD Controllers", "Pocket ID (Passkey OIDC) & Tinyauth SSO", "41 PSA Namespaces & 73 NetworkPolicies", "cert-manager & 1Password ESO"],
                 opsNote: "Primary K3s control plane in the 3-vote HomeLabNucs Proxmox cluster—always drained and upgraded last during rolling maintenance."
             },
             {
@@ -223,19 +223,21 @@ export const profile = {
                 detail: "External Secrets Operator syncs credentials from 1Password via a namespace-allowlisted ClusterSecretStore—keeping raw secrets out of Git while enabling declarative rollouts."
             },
             {
-                category: "TLS & Perimeter Guardrails",
-                title: "Firewalla · cert-manager · Gitleaks",
-                detail: "Firewalla Purple enforces LAN DNS and VPN access, cert-manager automates Cloudflare DNS-01 TLS alongside mkcert *.lan certs, and Gitleaks blocks credential leaks pre-commit and in CI."
+                category: "Zero-Trust Auth & Hardening",
+                title: "Pocket ID · Tinyauth · PSA · NetworkPolicies · Cloudflare Tunnel",
+                detail: "Passkey-only OIDC (Pocket ID) and Traefik ForwardAuth (Tinyauth) guard admin, pre-prod, and native OIDC apps (Grafana, Forgejo, Vikunja, Immich). All 41 app namespaces enforce Pod Security Admission with 73 default-deny ingress NetworkPolicies, zero open router ports, Gitleaks gates, and an HA Cloudflare Tunnel."
             }
         ],
         services: [
-            { host: "forgejo.lan", description: "Canonical Git server, OCI registry & Actions CI", namespace: "forgejo", category: "Platform" },
-            { host: "monitor.lan", description: "Grafana, Prometheus, Loki & Alertmanager", namespace: "monitoring", category: "Platform" },
+            { host: "id.lan", description: "Passkey-only OIDC identity provider (Pocket ID)", namespace: "pocket-id", category: "Auth & Edge" },
+            { host: "auth.lan", description: "Traefik ForwardAuth SSO gateway (Tinyauth)", namespace: "pocket-id", category: "Auth & Edge" },
+            { host: "forgejo.lan", description: "Canonical Git server, OCI registry & Actions CI (Native OIDC)", namespace: "forgejo", category: "Platform" },
+            { host: "monitor.lan", description: "Grafana (Native OIDC), Prometheus, Loki & Alertmanager", namespace: "monitoring", category: "Platform" },
             { host: "signallab.lan", description: "AV × IT interactive training academy (34 labs)", namespace: "signallab", category: "Custom App" },
             { host: "honcho.lan", description: "Self-hosted AI agent memory service (pgvector)", namespace: "honcho", category: "AI & Data" },
             { host: "retrobox.lan", description: "21-ch 90s Cable TV appliance + Threadfin DVR", namespace: "retrobox", category: "Media" },
-            { host: "immich.lan", description: "VM-backed self-hosted photo & video library", namespace: "immich", category: "Media" },
-            { host: "homefood.lan", description: "Costco Meal Planner (Next.js + FastAPI)", namespace: "homefood", category: "Family App" },
+            { host: "immich.lan", description: "VM-backed self-hosted photo & video library (Native OIDC)", namespace: "immich", category: "Media" },
+            { host: "homefood.lan", description: "Costco Meal Planner (WAN via Cloudflare Tunnel + Passkey SSO)", namespace: "homefood", category: "Family App" },
             { host: "movienight.lan", description: "Plex/TMDB family movie picker & rating archive", namespace: "movienight", category: "Family App" },
             { host: "plantweb.lan", description: "Local-first plant care tracker (React 19 + Vite)", namespace: "plantweb", category: "Family App" },
             { host: "docs.lan", description: "Private MkDocs family & homelab knowledge hub", namespace: "docs", category: "Docs & Ops" },
